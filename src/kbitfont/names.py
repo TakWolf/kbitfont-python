@@ -33,13 +33,13 @@ class KbitNames(UserDict[int, str]):
     def __init__(self, names: Mapping[int, str] | None = None) -> None:
         super().__init__(names)
 
-    def __setitem__(self, key: Any, item: Any) -> None:
+    def __setitem__(self, key: object, item: object) -> None:
+        if not isinstance(key, int):
+            raise TypeError("key must be 'int'")
+
         if item is None:
             self.pop(key, None)
             return
-
-        if not isinstance(key, int):
-            raise TypeError("key must be 'int'")
 
         if not isinstance(item, str):
             raise TypeError("value must be 'str'")
