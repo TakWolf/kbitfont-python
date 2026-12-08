@@ -39,7 +39,7 @@ XML_ROOT_CLOSE: Final = f'</{TAG_ROOT}>\n'.encode()
 
 
 def get_attr_str(node: Element, key: str, default: str = None) -> str | None:
-    value = node.attrib.get(key, None)
+    value = node.attrib.get(key)
     if value is not None:
         value = value.strip()
         if value:

@@ -59,7 +59,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def copyright(self) -> str | None:
-        return self.get(_NAME_ID_COPYRIGHT, None)
+        return self.get(_NAME_ID_COPYRIGHT)
 
     @copyright.setter
     def copyright(self, value: str | None) -> None:
@@ -67,7 +67,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def family(self) -> str | None:
-        return self.get(_NAME_ID_FAMILY, None)
+        return self.get(_NAME_ID_FAMILY)
 
     @family.setter
     def family(self, value: str | None) -> None:
@@ -75,7 +75,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def style(self) -> str | None:
-        return self.get(_NAME_ID_STYLE, None)
+        return self.get(_NAME_ID_STYLE)
 
     @style.setter
     def style(self, value: str | None) -> None:
@@ -83,7 +83,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def unique_id(self) -> str | None:
-        return self.get(_NAME_ID_UNIQUE_ID, None)
+        return self.get(_NAME_ID_UNIQUE_ID)
 
     @unique_id.setter
     def unique_id(self, value: str | None) -> None:
@@ -91,7 +91,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def family_and_style(self) -> str | None:
-        return self.get(_NAME_ID_FAMILY_AND_STYLE, None)
+        return self.get(_NAME_ID_FAMILY_AND_STYLE)
 
     @family_and_style.setter
     def family_and_style(self, value: str | None) -> None:
@@ -99,7 +99,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def version(self) -> str | None:
-        return self.get(_NAME_ID_VERSION, None)
+        return self.get(_NAME_ID_VERSION)
 
     @version.setter
     def version(self, value: str | None) -> None:
@@ -107,7 +107,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def postscript(self) -> str | None:
-        return self.get(_NAME_ID_POSTSCRIPT, None)
+        return self.get(_NAME_ID_POSTSCRIPT)
 
     @postscript.setter
     def postscript(self, value: str | None) -> None:
@@ -115,7 +115,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def trademark(self) -> str | None:
-        return self.get(_NAME_ID_TRADEMARK, None)
+        return self.get(_NAME_ID_TRADEMARK)
 
     @trademark.setter
     def trademark(self, value: str | None) -> None:
@@ -123,7 +123,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def manufacturer(self) -> str | None:
-        return self.get(_NAME_ID_MANUFACTURER, None)
+        return self.get(_NAME_ID_MANUFACTURER)
 
     @manufacturer.setter
     def manufacturer(self, value: str | None) -> None:
@@ -131,7 +131,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def designer(self) -> str | None:
-        return self.get(_NAME_ID_DESIGNER, None)
+        return self.get(_NAME_ID_DESIGNER)
 
     @designer.setter
     def designer(self, value: str | None) -> None:
@@ -139,7 +139,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def description(self) -> str | None:
-        return self.get(_NAME_ID_DESCRIPTION, None)
+        return self.get(_NAME_ID_DESCRIPTION)
 
     @description.setter
     def description(self, value: str | None) -> None:
@@ -147,7 +147,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def vendor_url(self) -> str | None:
-        return self.get(_NAME_ID_VENDOR_URL, None)
+        return self.get(_NAME_ID_VENDOR_URL)
 
     @vendor_url.setter
     def vendor_url(self, value: str | None) -> None:
@@ -155,7 +155,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def designer_url(self) -> str | None:
-        return self.get(_NAME_ID_DESIGNER_URL, None)
+        return self.get(_NAME_ID_DESIGNER_URL)
 
     @designer_url.setter
     def designer_url(self, value: str | None) -> None:
@@ -163,7 +163,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def license_description(self) -> str | None:
-        return self.get(_NAME_ID_LICENSE_DESCRIPTION, None)
+        return self.get(_NAME_ID_LICENSE_DESCRIPTION)
 
     @license_description.setter
     def license_description(self, value: str | None) -> None:
@@ -171,7 +171,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def license_url(self) -> str | None:
-        return self.get(_NAME_ID_LICENSE_URL, None)
+        return self.get(_NAME_ID_LICENSE_URL)
 
     @license_url.setter
     def license_url(self, value: str | None) -> None:
@@ -179,7 +179,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def windows_family(self) -> str | None:
-        return self.get(_NAME_ID_WINDOWS_FAMILY, None)
+        return self.get(_NAME_ID_WINDOWS_FAMILY)
 
     @windows_family.setter
     def windows_family(self, value: str | None) -> None:
@@ -187,7 +187,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def windows_style(self) -> str | None:
-        return self.get(_NAME_ID_WINDOWS_STYLE, None)
+        return self.get(_NAME_ID_WINDOWS_STYLE)
 
     @windows_style.setter
     def windows_style(self, value: str | None) -> None:
@@ -195,7 +195,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def macos_family_and_style(self) -> str | None:
-        return self.get(_NAME_ID_MACOS_FAMILY_AND_STYLE, None)
+        return self.get(_NAME_ID_MACOS_FAMILY_AND_STYLE)
 
     @macos_family_and_style.setter
     def macos_family_and_style(self, value: str | None) -> None:
@@ -203,7 +203,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def sample_text(self) -> str | None:
-        return self.get(_NAME_ID_SAMPLE_TEXT, None)
+        return self.get(_NAME_ID_SAMPLE_TEXT)
 
     @sample_text.setter
     def sample_text(self, value: str | None) -> None:
@@ -211,7 +211,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def postscript_cid(self) -> str | None:
-        return self.get(_NAME_ID_POSTSCRIPT_CID, None)
+        return self.get(_NAME_ID_POSTSCRIPT_CID)
 
     @postscript_cid.setter
     def postscript_cid(self, value: str | None) -> None:
@@ -219,7 +219,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def wws_family(self) -> str | None:
-        return self.get(_NAME_ID_WWS_FAMILY, None)
+        return self.get(_NAME_ID_WWS_FAMILY)
 
     @wws_family.setter
     def wws_family(self, value: str | None) -> None:
@@ -227,7 +227,7 @@ class KbitNames(UserDict[int, str]):
 
     @property
     def wws_style(self) -> str | None:
-        return self.get(_NAME_ID_WWS_STYLE, None)
+        return self.get(_NAME_ID_WWS_STYLE)
 
     @wws_style.setter
     def wws_style(self, value: str | None) -> None:
