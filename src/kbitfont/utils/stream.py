@@ -43,19 +43,19 @@ class Stream:
         return self.read(1)[0]
 
     def read_int8(self) -> int:
-        return int.from_bytes(self.read(1), 'big', signed=True)
+        return int.from_bytes(self.read(1), signed=True)
 
     def read_uint16(self) -> int:
-        return int.from_bytes(self.read(2), 'big', signed=False)
+        return int.from_bytes(self.read(2), signed=False)
 
     def read_int16(self) -> int:
-        return int.from_bytes(self.read(2), 'big', signed=True)
+        return int.from_bytes(self.read(2), signed=True)
 
     def read_uint32(self) -> int:
-        return int.from_bytes(self.read(4), 'big', signed=False)
+        return int.from_bytes(self.read(4), signed=False)
 
     def read_int32(self) -> int:
-        return int.from_bytes(self.read(4), 'big', signed=True)
+        return int.from_bytes(self.read(4), signed=True)
 
     def read_utf(self) -> str:
         size = self.read_uint16()
@@ -114,22 +114,22 @@ class Stream:
         return offset
 
     def write_uint8(self, value: int) -> int:
-        return self.write(value.to_bytes(1, 'big', signed=False))
+        return self.write(value.to_bytes(1, signed=False))
 
     def write_int8(self, value: int) -> int:
-        return self.write(value.to_bytes(1, 'big', signed=True))
+        return self.write(value.to_bytes(1, signed=True))
 
     def write_uint16(self, value: int) -> int:
-        return self.write(value.to_bytes(2, 'big', signed=False))
+        return self.write(value.to_bytes(2, signed=False))
 
     def write_int16(self, value: int) -> int:
-        return self.write(value.to_bytes(2, 'big', signed=True))
+        return self.write(value.to_bytes(2, signed=True))
 
     def write_uint32(self, value: int) -> int:
-        return self.write(value.to_bytes(4, 'big', signed=False))
+        return self.write(value.to_bytes(4, signed=False))
 
     def write_int32(self, value: int) -> int:
-        return self.write(value.to_bytes(4, 'big', signed=True))
+        return self.write(value.to_bytes(4, signed=True))
 
     def write_utf(self, value: str) -> int:
         data = value.encode()
