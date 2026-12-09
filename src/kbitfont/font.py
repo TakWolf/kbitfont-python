@@ -144,7 +144,7 @@ class KbitFont:
                 glyph = KbitGlyph(x, y, advance, bitmap)
                 if code_point is not None:
                     font.characters[code_point] = glyph
-                elif glyph_name is not None:
+                if glyph_name is not None:
                     font.named_glyphs[glyph_name] = glyph
             elif node.tag == kbitx.TAG_KERN:
                 offset = kbitx.get_attr_int(node, kbitx.ATTR_OFFSET)
@@ -157,12 +157,12 @@ class KbitFont:
                 if left_code_point is not None:
                     if right_code_point is not None:
                         font.kern_pairs[(left_code_point, right_code_point)] = offset
-                    elif right_glyph_name is not None:
+                    if right_glyph_name is not None:
                         font.kern_pairs[(left_code_point, right_glyph_name)] = offset
-                elif left_glyph_name is not None:
+                if left_glyph_name is not None:
                     if right_code_point is not None:
                         font.kern_pairs[(left_glyph_name, right_code_point)] = offset
-                    elif right_glyph_name is not None:
+                    if right_glyph_name is not None:
                         font.kern_pairs[(left_glyph_name, right_glyph_name)] = offset
         return font
 
