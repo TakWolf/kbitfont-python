@@ -29,11 +29,11 @@ def test_deepcopy(assets_dir: Path) -> None:
     assert font_1.named_glyphs is not font_2.named_glyphs
     assert font_1.kern_pairs is not font_2.kern_pairs
 
-    for (code_point_1, glyph_1), (code_point_2, glyph_2) in zip(sorted(font_1.characters.items()), sorted(font_2.characters.items())):
+    for (code_point_1, glyph_1), (code_point_2, glyph_2) in zip(sorted(font_1.characters.items()), sorted(font_2.characters.items()), strict=True):
         assert code_point_1 == code_point_2
         assert glyph_1 is not glyph_2
 
-    for (glyph_name_1, glyph_1), (glyph_name_2, glyph_2) in zip(sorted(font_1.named_glyphs.items()), sorted(font_2.named_glyphs.items())):
+    for (glyph_name_1, glyph_1), (glyph_name_2, glyph_2) in zip(sorted(font_1.named_glyphs.items()), sorted(font_2.named_glyphs.items()), strict=True):
         assert glyph_name_1 == glyph_name_2
         assert glyph_1 is not glyph_2
 
