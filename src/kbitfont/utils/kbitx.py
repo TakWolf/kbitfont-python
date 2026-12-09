@@ -38,7 +38,7 @@ XML_ROOT_START: Final = f'<{TAG_ROOT}>\n'.encode()
 XML_ROOT_CLOSE: Final = f'</{TAG_ROOT}>\n'.encode()
 
 
-def get_attr_str(node: Element, key: str, default: str = None) -> str | None:
+def get_attr_str(node: Element, key: str, default: str | None = None) -> str | None:
     value = node.attrib.get(key)
     if value is not None:
         value = value.strip()
@@ -47,7 +47,7 @@ def get_attr_str(node: Element, key: str, default: str = None) -> str | None:
     return default
 
 
-def get_attr_int(node: Element, key: str, default: int = None) -> int | None:
+def get_attr_int(node: Element, key: str, default: int | None = None) -> int | None:
     value = get_attr_str(node, key)
     if value is not None:
         return int(value)
