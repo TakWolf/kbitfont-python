@@ -1,7 +1,6 @@
 from collections.abc import Sequence
 from typing import Final, BinaryIO
-
-from lxml.etree import Element
+from xml.etree import ElementTree as ET
 
 TAG_ROOT: Final = 'kbits'
 TAG_PROP: Final = 'prop'
@@ -38,14 +37,14 @@ XML_ROOT_START: Final = f'<{TAG_ROOT}>\n'.encode()
 XML_ROOT_CLOSE: Final = f'</{TAG_ROOT}>\n'.encode()
 
 
-def get_attr_str(node: Element, key: str, default: str | None = None) -> str | None:
-    value = node.attrib.get(key)
+def get_attr_str(node: ET.Element, key: str, default: str | None = None) -> str | None:
+    value = node.get(key)
     if value is None:
         return default
     return value.strip()
 
 
-def get_attr_int(node: Element, key: str, default: int | None = None) -> int | None:
+def get_attr_int(node: ET.Element, key: str, default: int | None = None) -> int | None:
     value = get_attr_str(node, key)
     if value is None:
         return default

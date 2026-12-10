@@ -4,8 +4,7 @@ from copy import copy, deepcopy
 from io import BytesIO
 from os import PathLike
 from typing import Any, BinaryIO
-
-from lxml import etree
+from xml.etree import ElementTree as ET
 
 from kbitfont.error import KbitsError, KbitxError
 from kbitfont.glyph import KbitGlyph
@@ -95,10 +94,9 @@ class KbitFont:
         if isinstance(stream, (bytes, bytearray)):
             stream = BytesIO(stream)
 
-        tree = etree.parse(stream)
-        if tree.docinfo.root_name != kbitx.TAG_ROOT:
-            raise KbitxError(f'unknown root: {tree.docinfo.root_name!r}')
-        root = tree.getroot()
+        root = ET.parse(stream).getroot()
+        if root.tag != kbitx.TAG_ROOT:
+            raise KbitxError(f'unknown root: {root.tag!r}')
 
         font = KbitFont()
         for node in root:
