@@ -40,18 +40,19 @@ XML_ROOT_CLOSE: Final = f'</{TAG_ROOT}>\n'.encode()
 
 def get_attr_str(node: Element, key: str, default: str | None = None) -> str | None:
     value = node.attrib.get(key)
-    if value is not None:
-        value = value.strip()
-        if value:
-            return value
-    return default
+    if value is None:
+        return default
+    return value.strip()
 
 
 def get_attr_int(node: Element, key: str, default: int | None = None) -> int | None:
     value = get_attr_str(node, key)
-    if value is not None:
+    if value is None:
+        return default
+    try:
         return int(value)
-    return default
+    except ValueError:
+        return default
 
 
 def write_xml_tag_line(stream: BinaryIO, tag: str, attrs: Sequence[tuple[str, int | str]]) -> None:
