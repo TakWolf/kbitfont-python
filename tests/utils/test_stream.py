@@ -129,7 +129,7 @@ def test_uleb128() -> None:
     assert stream.tell() == 12
 
 
-def test_bitmap_1() -> None:
+def test_bitmap_round_trip_with_mixed_rows() -> None:
     bitmap = [
         [0x00, 0x00, 0xFF, 0xFF, 0x80],
         [0x00, 0x00, 0xFF, 0xFF, 0x80],
@@ -144,7 +144,7 @@ def test_bitmap_1() -> None:
     assert stream.tell() == size
 
 
-def test_bitmap_2() -> None:
+def test_bitmap_round_trip_with_long_literal_row() -> None:
     bitmap = [[i % 0xFF for i in range(1050)]]
 
     stream = Stream()
@@ -155,7 +155,7 @@ def test_bitmap_2() -> None:
     assert stream.tell() == size
 
 
-def test_bitmap_3() -> None:
+def test_bitmap_round_trip_with_long_zero_run() -> None:
     bitmap = [[0x00 for _ in range(1050)]]
 
     stream = Stream()
@@ -166,7 +166,7 @@ def test_bitmap_3() -> None:
     assert stream.tell() == size
 
 
-def test_bitmap_4() -> None:
+def test_bitmap_round_trip_with_long_gray_run() -> None:
     bitmap = [[0x80 for _ in range(1050)]]
 
     stream = Stream()
@@ -177,7 +177,7 @@ def test_bitmap_4() -> None:
     assert stream.tell() == size
 
 
-def test_bitmap_5() -> None:
+def test_bitmap_round_trip_with_long_opaque_run() -> None:
     bitmap = [[0xFF for _ in range(1050)]]
 
     stream = Stream()
